@@ -224,17 +224,25 @@ namespace Microsoft.CommandPalette.Extensions
     {
         MessageState State { get; };
         String Message { get; };
-    };
-    
+    }
+
+    [contract(Microsoft.CommandPalette.Extensions.ExtensionsContract, 1)]
+    interface IBeginInvokeEventArgs
+    {
+        IInvokableCommand Command { get; };
+    }
+
     [contract(Microsoft.CommandPalette.Extensions.ExtensionsContract, 1)]
     interface IExtensionHost
     {
         Windows.Foundation.IAsyncAction ShowStatus(IStatusMessage message, StatusContext context);
         Windows.Foundation.IAsyncAction HideStatus(IStatusMessage message);
-    
+
         Windows.Foundation.IAsyncAction LogMessage(ILogMessage message);
+
+        event Windows.Foundation.TypedEventHandler<Object, IBeginInvokeEventArgs> BeginInvokeEvent;
     };
-    
+
     [contract(Microsoft.CommandPalette.Extensions.ExtensionsContract, 1)]
     interface IPage requires ICommand {
         String Title { get; };

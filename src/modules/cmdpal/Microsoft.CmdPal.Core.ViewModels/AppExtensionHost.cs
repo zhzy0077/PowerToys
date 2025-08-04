@@ -7,6 +7,7 @@ using System.Diagnostics;
 using ManagedCommon;
 using Microsoft.CommandPalette.Extensions;
 using Microsoft.CommandPalette.Extensions.Toolkit;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Windows.Foundation;
 
 namespace Microsoft.CmdPal.Core.ViewModels;
@@ -26,6 +27,8 @@ public abstract partial class AppExtensionHost : IExtensionHost
     public ObservableCollection<StatusMessageViewModel> StatusMessages { get; } = [];
 
     public static void SetHostHwnd(ulong hostHwnd) => _hostingHwnd = hostHwnd;
+
+    public event TypedEventHandler<object, IBeginInvokeEventArgs>? BeginInvokeEvent;
 
     public void DebugLog(string message)
     {
@@ -155,6 +158,11 @@ public abstract partial class AppExtensionHost : IExtensionHost
         });
 
         return Task.CompletedTask.AsAsyncAction();
+    }
+
+    public void FireBeginInvokeEvent(IBeginInvokeEventArgs message)
+    {
+        BeginInvokeEvent?.Invoke(this, message);
     }
 
     public abstract string? GetExtensionDisplayName();

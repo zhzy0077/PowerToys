@@ -223,7 +223,7 @@ public partial class ShellViewModel : ObservableObject,
             {
                 Logger.LogDebug($"Invoking command");
 
-                WeakReferenceMessenger.Default.Send<BeginInvokeMessage>();
+                WeakReferenceMessenger.Default.Send(new BeginInvokeMessage(invokable));
                 StartInvoke(message, invokable, host);
             }
         }
