@@ -10,6 +10,8 @@ public partial class CommandItem : BaseObservable, ICommandItem
     private WeakEventListener<CommandItem, object, IPropChangedEventArgs>? _commandListener;
     private string _title = string.Empty;
 
+    public virtual ICommandProvider? Provider { get; set; }
+
     public virtual IIconInfo? Icon
     {
         get => field;

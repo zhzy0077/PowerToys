@@ -246,7 +246,9 @@ namespace Microsoft.CommandPalette.Extensions
     [uuid("c78b9851-e76b-43ee-8f76-da5ba14e69a4")]
     [contract(Microsoft.CommandPalette.Extensions.ExtensionsContract, 1)]
     interface IContextItem {}
-    
+
+    interface ICommandProvider;
+
     [contract(Microsoft.CommandPalette.Extensions.ExtensionsContract, 1)]
     interface ICommandItem requires INotifyPropChanged {
         ICommand Command{ get; };
@@ -254,6 +256,8 @@ namespace Microsoft.CommandPalette.Extensions
         IIconInfo Icon{ get; };
         String Title{ get; };
         String Subtitle{ get; };
+
+        ICommandProvider Provider { get; };
     }
     
     [contract(Microsoft.CommandPalette.Extensions.ExtensionsContract, 1)]
